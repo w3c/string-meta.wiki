@@ -50,6 +50,8 @@ Even in an HTML page solely in Arabic (or some other language using RTL script),
 
 Note, furthermore, that t is quite possible that, in the scenario where the language information is missing, the direction information is actually available, even though the language metadata is not.  However, BCP47 has no way to represent direction alone, and fudging by using an arbitrary script subtag such as "mystring"@und-Arab" is misrepresenting the data (it might be Hebrew, or Thaana, etc).
 
+This is also problematic for strings that represent things such as telephone numbers or part numbers, which need to have the right base direction applied, but which are not in any particular language.  In other words, text direction can exist independently of language.
+
 So, using language metadata to derive base direction can run into serious problems where the language metadata is missing or incorrect.
 
 
@@ -82,9 +84,14 @@ Another illustration of the fact that language and direction metadata are semant
 
 ### Legacy usage
 
-Reengineering HTML to derive direction information from lang attributes would require a massive amount of change to HTML and its parser. Apart from adding support for the vital property of bidi isolation for bidi scripts to the handling of the lang attribute, inheritance models would need to be carefully coordinated, behaviour would need to be changed for more than just the dir attribute, including bdi, bdo, output, and form fields, CSS would need to be changed to enable partially matched selectors to be applied to tags with language attributes for any language, and even then computed values would need to be maintained and scripted separately anyway (eg. to allow the base direction to be changed for text in Chinese); etc, etc.
+Reengineering HTML to derive direction information from lang attributes would require a massive amount of change to HTML and its parser (for little perceived benefit). Apart from adding support for the vital property of bidi isolation to the handling of the lang attribute, inheritance models would need to be carefully coordinated, behaviour would need to be changed for more than just the `dir` attribute, including `bdi`, `bdo`, `output`, and form fields, CSS would need to be changed to enable partially matched selectors to be applied to tags with language attributes for any language, and even then computed values would need to be maintained and scripted separately anyway (eg. to allow the base direction to be changed for text in Chinese); etc, etc.
+
+(Note that language metadata in the `lang` attribute has no bearing on the operation of the Unicode Bidirectional Algorithm.)
 
 In addition to the engineering problem, having worked to help users understand how to work with bidi content for quite some time now, we should expect quite a bit of confusion to arise when there are different approaches available. And there'd be new things to learn, eg. users would need to begin using language tags for ISBN numbers or MAC addresses, where they didn't before.
+
+
+
 
 ## Can we add information to the language tag to express base direction?
 
@@ -96,9 +103,13 @@ Another advantage of this approach is that you can represent an auto value in ad
 
 The use of -x is not appropriate as a standard way to indicate direction, since its meaning is intended only for private agreements between designated parties. Used as a stop-gap, however, for a particular technology, it may be easier to handle than inferring direction from the language information in a language tag.
 
-The suggestion was made that we could change BCP47 to carry a -d extension, for example  aii-IQ-fonipa-d-dir-ltr. This would work like the -x private use extension, but it would be greatly different in that it makes the mechanism for associating direction with language tags generally available to anyone using BCP47. (It would need to be proposed and accepted as an extension.)
+The suggestion was made that we could change BCP47 to carry a -d extension, for example  aii-IQ-fonipa-d-ltr. This would work like the -x private use extension, but it would be greatly different in that it makes the mechanism for associating direction with language tags generally available to anyone using BCP47. (It would need to be proposed and accepted as an extension.)
 
-The W3C Internationalization WG sees problems with this, since such an approach would conflict with well-established alternative approaches in use for HTML, CSS, SVG, XML vocabularies, and such.  We expect that this would create confusion.  We also note that it also requires use of language tags in places where a user really only wants to change the directional behaviour (such as when applying a bidi override).
+This would suggest an alternative approach for specifying direction for any vocabulary or format, which people would inevitably begin using, whether or not applications are ready for the change. To support this approach, all applications and formats would need to be reengineered to parse language tags for direction information and apply that in the same way they do for separate direction information. Considering the amount of work involved in that, and the fact that separate direction metadata currently works well and is simple to apply, it’s hard to imagine that application developers would be quick to make such changes.
+
+The W3C Internationalization WG sees problems with this, since such an approach would conflict with well-established alternative approaches in use for HTML, CSS, SVG, XML vocabularies, and such.  We expect that this would create confusion.  We also note that it requires use of language tags in places where a user really only wants to change the directional behaviour (such as when applying a bidi override), or assign direction to a telephone number.
+
+
 
 
 ## Summary
@@ -111,3 +122,4 @@ We feel it is inappropriate to use language tags to specify direction for the fo
 - [ ] language metadata may be incorrect, causing incorrect assignments of base direction by the consumer.
 - [ ] there is a significant processing overhead involved in deriving direction from language tags that is not necessary if direction metadata is provided separately, and this may be significant for technologies such as WoT, or simple string processing applications.
 - [ ] there are fundamental differences in what one is trying to achieve when using language metadata and direction metadata; for example, language tags cannot represent the auto value of direction.
+- [ ] approaches where direction metadata are handled separately from language metadata avoid all of the problems listed above, and are simple to use.
