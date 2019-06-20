@@ -1,3 +1,21 @@
+
+
+
+## Summary
+
+We feel it is inappropriate to use language tags to specify direction for the following reasons.
+
+- [ ] it isn’t clear that the (constantly growing) list of language subtags and combinations of language subtag with other subtags would be able to produce an exhaustive list of language tags for which RTL direction is appropriate.
+- [ ] it is expected that human use of language tags may fail to provide sufficient precision in the use of tags to clarify expected direction.
+- [ ] language metadata may be unavailable, and if direction metadata is available there is no good way to represent it alone in language tags.
+- [ ] language metadata may be incorrect, causing incorrect assignments of base direction by the consumer.
+- [ ] there is a significant processing overhead involved in deriving direction from language tags that is not necessary if direction metadata is provided separately, and this may be significant for technologies such as WoT, or simple string processing applications.
+- [ ] there are fundamental differences in what one is trying to achieve when using language metadata and direction metadata; for example, language tags cannot represent the auto value of direction.
+- [ ] approaches where direction metadata are handled separately from language metadata avoid all of the problems listed above, and are simple to use.
+
+
+
+
 ## Can we determine the direction of a string from its language tag?
 
 It has been proposed that we can obtain a definitive list of language tags which indicate a RTL base direction, and so there is no need for separate direction metadata.
@@ -109,17 +127,3 @@ This would suggest an alternative approach for specifying direction for any voca
 
 The W3C Internationalization WG sees problems with this, since such an approach would conflict with well-established alternative approaches in use for HTML, CSS, SVG, XML vocabularies, and such.  We expect that this would create confusion.  We also note that it requires use of language tags in places where a user really only wants to change the directional behaviour (such as when applying a bidi override), or assign direction to a telephone number.
 
-
-
-
-## Summary
-
-We feel it is inappropriate to use language tags to specify direction for the following reasons.
-
-- [ ] it isn’t clear that the (constantly growing) list of language subtags and combinations of language subtag with other subtags would be able to produce an exhaustive list of language tags for which RTL direction is appropriate.
-- [ ] it is expected that human use of language tags may fail to provide sufficient precision in the use of tags to clarify expected direction.
-- [ ] language metadata may be unavailable, and if direction metadata is available there is no good way to represent it alone in language tags.
-- [ ] language metadata may be incorrect, causing incorrect assignments of base direction by the consumer.
-- [ ] there is a significant processing overhead involved in deriving direction from language tags that is not necessary if direction metadata is provided separately, and this may be significant for technologies such as WoT, or simple string processing applications.
-- [ ] there are fundamental differences in what one is trying to achieve when using language metadata and direction metadata; for example, language tags cannot represent the auto value of direction.
-- [ ] approaches where direction metadata are handled separately from language metadata avoid all of the problems listed above, and are simple to use.
