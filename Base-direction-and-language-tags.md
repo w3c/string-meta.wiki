@@ -1,4 +1,6 @@
+It has been proposed that we can obtain a definitive list of language tags which indicate a RTL base direction, and so there is no need for separate direction metadata.
 
+For an introduction to language tags and the subtags that can be combined to form them, see [Language tags in HTML and XML](https://www.w3.org/International/articles/language-tags/).
 
 
 ## Summary
@@ -17,10 +19,6 @@ We feel it is inappropriate to use language tags to specify direction for the fo
 
 
 ## Can we determine the direction of a string from its language tag?
-
-It has been proposed that we can obtain a definitive list of language tags which indicate a RTL base direction, and so there is no need for separate direction metadata.
-
-For an introduction to language tags and the subtags that can be combined to form them, see [Language tags in HTML and XML](https://www.w3.org/International/articles/language-tags/).
 
 
 ### The bounding problem
